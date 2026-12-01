@@ -1,0 +1,13 @@
+def calculate_map(sbp:float, dbp:float)->float:
+    if sbp<=0 or dbp<=0 or sbp<dbp:
+        raise ValueError("Enter valid values")
+    map_val = (sbp+2*dbp)/3
+    
+    return round(map_val,1)
+
+if __name__ == "__main__":
+    sbp=120
+    dbp=80
+    print(calculate_map(sbp, dbp))
+
+
