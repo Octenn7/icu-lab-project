@@ -5,6 +5,21 @@ def calculate_map(sbp:float, dbp:float)->float:
     
     return round(map_val,1)
 
+
+def calculate_ward_mean_map(records: list[dict])->float:
+    total_map=0.0
+    if len(records)==0:
+        raise ValueError("Enter valid values")
+    else:
+        for record in records:
+            sbp=record.get("sbp")
+            dbp=record.get("dbp")
+            if sbp is None or dbp is None:
+                raise ValueError("Enter a valid value for both SBP and DBP")
+            else:
+                total_map+=calculate_map(sbp,dbp)
+    return round(total_map/len(records),1)
+
 if __name__ == "__main__":
     sbp=120
     dbp=80
