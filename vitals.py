@@ -20,9 +20,23 @@ def calculate_ward_mean_map(records: list[dict])->float:
                 total_map+=calculate_map(sbp,dbp)
     return round(total_map/len(records),1)
 
+
+
+def get_unique_patient_ids(records: list[dict])->set[str]:
+    unique_ids=set()
+    for record in records:
+        patient_id=record.get("patient_id")
+        if patient_id is None or patient_id=="":
+            raise ValueError("Enter a valid value for patient_id")
+        unique_ids.add(patient_id)
+    return unique_ids
+def find_missing_vitals_patients(admitted_ids: set[str],recorded_ids: set[str])->set[str]:
+    return (admitted_ids-recorded_ids)
+
+
+
+
 if __name__ == "__main__":
     sbp=120
     dbp=80
     print(calculate_map(sbp, dbp))
-
-
