@@ -1,4 +1,28 @@
 import csv
+
+
+def load_vitals_csv_safe(filepath: str)->tuple[list[dict],list[dict]]:
+    valid_records=[]
+    quarantined_rows=[]
+    with open(filepath, mode="r", newline="", encoding="utf-8") as file:
+        reader=csv.DictReader(file)
+        for row in reader:  
+          try:          
+            patient_id=row.get("patient_id")
+            sbp=row.get("sbp")
+            dbp=row.get("dbp")
+            if patient_id is None or sbp is None or dbp is None or patient_id=="" or sbp=="" or dbp=="":
+                raise ValueError("Enter a valid number")
+            sbp=float(sbp)
+            dbp=float(dbp)
+            calculate_map(sbp,dbp)
+            valid_records.append({"patient_id": patient_id, "sbp":sbp, "dbp":dbp})
+          except ValueError:
+            quarantined_rows.append(row)
+    return valid_records, quarantined_rows
+
+
+
 def load_vitals_csv(filepath: str)-> list[dict]:
     record=[]
     with open(filepath, mode="r", newline="", encoding="utf-8") as file:
@@ -61,3 +85,4 @@ if __name__ == "__main__":
     sbp=120
     dbp=80
     print(calculate_map(sbp, dbp))
+

@@ -1,5 +1,20 @@
 import pytest
-from vitals import calculate_map, calculate_ward_mean_map,get_unique_patient_ids,find_missing_vitals_patients,load_vitals_csv 
+from vitals import calculate_map, calculate_ward_mean_map,get_unique_patient_ids,find_missing_vitals_patients,load_vitals_csv,load_vitals_csv_safe 
+
+def test_load_vitals_csv_safe_mixed(tmp_path):
+     csv_file=tmp_path / "vitals.csv"
+     csv_file.write_text("patient_id,sbp,dbp\nP01,120,80\nP02,N/A,70\nP03,80,120")
+     valid,quarantined=load_vitals_csv_safe(str(csv_file))
+     assert len(valid)==1
+     assert len(quarantined)==2
+     assert valid[0]["patient_id"]=="P01"
+
+def test_load_vitals_csv_safe_all_valid(tmp_path):
+      csv_file=tmp_path / "vitals.csv"
+      csv_file.write_text("patient_id,sbp,dbp\nP01,120,80\nP02,110,70\n")
+      valid,quarantined=load_vitals_csv_safe(str(csv_file))
+      assert len(valid)==2
+      assert len(quarantined)==0
 
 def test_load_vitals_csv(tmp_path):
      csv_file=tmp_path / "vitals.csv"
