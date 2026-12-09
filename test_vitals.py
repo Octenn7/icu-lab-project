@@ -1,5 +1,16 @@
 import pytest
-from vitals import calculate_map, calculate_ward_mean_map,get_unique_patient_ids,find_missing_vitals_patients
+from vitals import calculate_map, calculate_ward_mean_map,get_unique_patient_ids,find_missing_vitals_patients,load_vitals_csv 
+
+def test_load_vitals_csv(tmp_path):
+     csv_file=tmp_path / "vitals.csv"
+     csv_file.write_text("patient_id,sbp,dbp\nP01,120,80\nP02,110,70\n")
+     assert load_vitals_csv(str(csv_file))==[{"patient_id":"P01","sbp":120.0,"dbp":80.0},{"patient_id":"P02","sbp":110.0,"dbp":70.0}]
+
+def test_load_vitals_csv_invalid(tmp_path):
+     csv_file=tmp_path / "bad_vitals.csv"     
+     csv_file.write_text("patient_id,sbp,dbp\nP01,N/A,80\nP02,120,N/A")
+     with pytest.raises(ValueError):
+         load_vitals_csv(str(csv_file))
 def test_calculate_map():
     assert calculate_map(120,80)==93.3
 def test_calculate_map_invalid():

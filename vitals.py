@@ -1,3 +1,24 @@
+import csv
+def load_vitals_csv(filepath: str)-> list[dict]:
+    record=[]
+    with open(filepath, mode="r", newline="", encoding="utf-8") as file:
+        reader=csv.DictReader(file)
+        for row in reader:
+            patient_id=row.get("patient_id")
+            sbp=row.get("sbp")
+            dbp=row.get("dbp")
+            if patient_id is None or sbp is None or dbp is None or patient_id=="" or sbp=="" or dbp=="":
+                raise ValueError("Enter valid values for all fields")
+            sbp=float(sbp)
+            dbp=float(dbp)
+            record.append({"patient_id": patient_id, "sbp":sbp, "dbp":dbp})
+
+    return record
+
+
+
+
+
 def calculate_map(sbp:float, dbp:float)->float:
     if sbp<=0 or dbp<=0 or sbp<dbp:
         raise ValueError("Enter valid values")
