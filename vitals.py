@@ -1,4 +1,15 @@
 import csv
+import json
+
+def export_quarantine_csv(quarantined_rows:list[dict], filepath:str)->None:
+    with open(filepath, mode="w", newline="", encoding="utf-8") as file:
+     writer = csv.DictWriter(file, fieldnames=["patient_id" , "sbp", "dbp"], extrasaction="ignore")
+     writer.writeheader()
+     writer.writerows(quarantined_rows)
+
+def export_shift_report_json(report: dict,filepath:str)->None:
+    with open(filepath, mode="w", encoding="utf-8") as file:
+     json.dump(report, file, indent=2)
 
 
 def load_vitals_csv_safe(filepath: str)->tuple[list[dict],list[dict]]:

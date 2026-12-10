@@ -1,5 +1,21 @@
 import pytest
 from vitals import calculate_map, calculate_ward_mean_map,get_unique_patient_ids,find_missing_vitals_patients,load_vitals_csv,load_vitals_csv_safe 
+from vitals import export_quarantine_csv,export_shift_report_json
+import json
+
+def test_export_quarantine_csv(tmp_path):
+     out_file= tmp_path / "quarantine.csv"
+     export_quarantine_csv([{"patient_id":"P02","sbp":"N/A","dbp":"70"}], str(out_file))
+     content=out_file.read_text(encoding="utf-8")
+     assert "patient_id,sbp,dbp" in content
+     assert "P02,N/A,70" in content
+
+def test_export_shift_report_json(tmp_path):
+     out_file = tmp_path / "report.json"
+     report = {"ward_mean_map":95.0, "quarantined_count":2,"missing_ids":["P03"]}
+     export_shift_report_json(report, str(out_file))
+     loaded=json.loads(out_file.read_text(encoding="utf-8"))
+     assert loaded==report
 
 def test_load_vitals_csv_safe_mixed(tmp_path):
      csv_file=tmp_path / "vitals.csv"
