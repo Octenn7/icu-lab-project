@@ -1,7 +1,23 @@
 import pytest
 from vitals import calculate_map, calculate_ward_mean_map,get_unique_patient_ids,find_missing_vitals_patients,load_vitals_csv,load_vitals_csv_safe 
 from vitals import export_quarantine_csv,export_shift_report_json
+from vitals import PatientVitals
 import json
+
+def test_patient_vitals_valid():
+     patient_vitals=PatientVitals('P01', 120.0 , 80.0)
+     assert patient_vitals.patient_id =="P01"
+     assert patient_vitals.sbp==120.0
+     assert patient_vitals.map_score()==93.3
+
+
+def test_patient_vitals_invalid():
+     with pytest.raises(ValueError):
+          PatientVitals("",120.0,80.0)
+     with pytest.raises(ValueError):
+          PatientVitals("P02",80.0,120.0)
+
+
 
 def test_export_quarantine_csv(tmp_path):
      out_file= tmp_path / "quarantine.csv"

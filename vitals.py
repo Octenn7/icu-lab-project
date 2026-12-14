@@ -1,5 +1,23 @@
 import csv
+from dataclasses import dataclass
 import json
+
+
+@dataclass(frozen=True)
+class PatientVitals:
+     patient_id :str
+     sbp : float
+     dbp : float
+
+     def __post_init__(self) -> None:
+         if self.patient_id is None or self.patient_id == "":
+             raise ValueError("Enter a valid value")
+         calculate_map(self.sbp, self.dbp)
+
+     def map_score(self) ->float:
+         return calculate_map(self.sbp, self.dbp)
+
+
 
 def export_quarantine_csv(quarantined_rows:list[dict], filepath:str)->None:
     with open(filepath, mode="w", newline="", encoding="utf-8") as file:
