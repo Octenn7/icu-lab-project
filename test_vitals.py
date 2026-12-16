@@ -1,8 +1,17 @@
 import pytest
 from vitals import calculate_map, calculate_ward_mean_map,get_unique_patient_ids,find_missing_vitals_patients,load_vitals_csv,load_vitals_csv_safe 
 from vitals import export_quarantine_csv,export_shift_report_json
-from vitals import PatientVitals
+from vitals import PatientVitals,get_api_key
 import json
+
+
+def test_get_api_key_missing(monkeypatch):
+      monkeypatch.delenv("HOSPITAL_API_KEY",raising=False)
+      with pytest.raises(ValueError):
+           get_api_key()
+
+
+
 
 def test_patient_vitals_valid():
      patient_vitals=PatientVitals('P01', 120.0 , 80.0)

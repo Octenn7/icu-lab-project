@@ -1,7 +1,14 @@
 import csv
 from dataclasses import dataclass
 import json
+import os
 
+
+def get_api_key()->str:
+    api_key=os.getenv("HOSPITAL_API_KEY")
+    if api_key is None or api_key.strip()=="":
+        raise ValueError("HOSPITAL API KEY is missing")
+    return api_key.strip()
 
 @dataclass(frozen=True)
 class PatientVitals:
