@@ -14,4 +14,10 @@ def add_patient(db_path:str, patient_id:str, ward:str, admitted_at:str)-> None:
 def add_vitals_reading(db_path:str, patient_id:str, sbp:float, dbp:float, recorded_at:str)->None:
     with sqlite3.connect(db_path) as conn:
         conn.execute("PRAGMA foreign_keys=ON;")
-        conn.execute("INSERT INTO vitals_readings(patient_id,sbp,dbp,recorded_at) VALUES(?,?,?,?)",(patient_id,sbp,dbp,recorded_at))
+        conn.execute("INSERT INTO vitals_readings (patient_id,sbp,dbp,recorded_at) VALUES(?,?,?,?)",(patient_id,sbp,dbp,recorded_at))
+
+def get_patient_vitals(db_path: str,patient_id: str)->list[tuple]:
+    sql_query = "SELECT sbp,dbp,recorded_at FROM vitals_readings WHERE patient_id = ? ORDER BY recorded_at ASC"
+    with sqlite3.connect(db_path) as conn:
+        cursor=conn.execute(sql_query, (patient_id,))
+        return cursor.fetchall()
