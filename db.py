@@ -1,4 +1,26 @@
 import sqlite3
+
+def get_ward_vitals(db_path,ward):
+    with sqlite3.connect(db_path) as conn:
+        cursor = conn.execute("""
+            SELECT p.patient_id, p.ward, vr.sbp, vr.dbp, vr.recorded_at
+            FROM patients AS p
+            INNER JOIN vitals_readings AS vr ON p.patient_id = vr.patient_id
+            WHERE p.ward = ? ORDER by vr.recorded_at ASC
+        """, (ward,))
+        return cursor.fetchall()
+
+def get_patients_without_vitals(db_path:str)->list[tuple]:
+    with sqlite3.connect(db_path) as conn:
+        cursor=conn.execute("""
+        SELECT p.patient_id, p.ward, p.admitted_at
+        FROM patients AS p 
+        LEFT JOIN vitals_readings AS vr ON p.patient_id=vr.patient_id
+        WHERE vr.reading_id IS NULL
+        ORDER BY p.admitted_at ASC
+        """)
+        return cursor.fetchall()
+
 def init_db(db_path:str)->None:     
     with sqlite3.connect(db_path) as conn:
         conn.execute("PRAGMA foreign_keys = ON;")
